@@ -1,0 +1,322 @@
+================================================================
+ GIT QUEST — FULL WALKTHROUGH (all 22 levels)
+================================================================
+
+GENERAL RULES (read once)
+-------------------------
+* Start screen: type   git init
+* Moving: "git add <dir>" only STAGES a move. Nothing happens until
+  you run   git commit -m "any message"
+  Shorthand:  git add right 4   = four steps right.
+* Every map below: you start at the "@" and the gate is "G".
+* When a level is cleared the terminal says
+      Objective complete! Type: git checkout level-N
+  Type exactly that to go to the next level, e.g.
+      git checkout level-2
+* Your inventory carries over between levels (that matters in 13 & 19).
+* git status  shows your branch, staged moves and inventory any time.
+
+----------------------------------------------------------------
+LEVEL 1 — BOOT CAMP          (git config, git status, git commit)
+----------------------------------------------------------------
+  git config user.name "YOUR_ID"
+  git status
+  git commit -m "wake up"
+  git checkout level-2
+
+----------------------------------------------------------------
+LEVEL 2 — FIRST STEPS        (git add, git commit)
+----------------------------------------------------------------
+Pick up the key on the way, then reach the gate.
+  git add right 2
+  git add down 2
+  git add right 3
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-3
+
+----------------------------------------------------------------
+LEVEL 3 — THE QUARRY         (pushing crates)
+----------------------------------------------------------------
+Push both crates right onto the plates on the far wall.
+  git add down 1
+  git add right 6
+  git commit -m "push top crate"
+  git add down 1
+  git add left 6
+  git add down 1
+  git add right 6
+  git commit -m "push bottom crate"
+  git checkout level-4
+
+----------------------------------------------------------------
+LEVEL 4 — FORK IN THE ROAD   (git branch, git checkout)
+----------------------------------------------------------------
+"git branch X" only CREATES the branch; "git checkout X" moves you there.
+  git branch north
+  git checkout north
+  git add up 1
+  git add right 1
+  git commit -m "moonstone"
+  git checkout main
+  git branch south
+  git checkout south
+  git add down 1
+  git add right 1
+  git commit -m "sunstone"
+  git checkout main
+  git add right 4
+  git add down 4
+  git commit -m "to the gate"
+  git checkout level-5
+
+----------------------------------------------------------------
+LEVEL 5 — CONFLICT ZONE      (git merge, merge conflict)
+----------------------------------------------------------------
+You must VISIT both branches before merging, and merge from main.
+  git branch north
+  git branch south
+  git checkout north
+  git checkout south
+  git checkout main
+  git merge north
+A match-3 puzzle opens: click two neighbouring tiles to swap them and
+make lines of 3+ same colours. Make 5 matches within 16 moves.
+(If you run out of moves, just type  git merge north  again.)
+You get the Bridge Key, then:
+  git add right 4
+  git add down 4
+  git commit -m "to the gate"
+  git checkout level-6
+
+----------------------------------------------------------------
+LEVEL 6 — SPOT THE DIFF      (git diff)
+----------------------------------------------------------------
+  git diff
+Click the 4 tiles that differ (grid is 5 across x 4 down):
+  row 1, column 4   🗿 -> 👁️
+  row 2, column 3   🔔 -> 💀
+  row 3, column 3   ⚗️ -> 🐍
+  row 4, column 3   🧭 -> 🕷️
+Then:
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-7
+
+----------------------------------------------------------------
+LEVEL 7 — THE FORGE          (git add <file>)
+----------------------------------------------------------------
+Collect wood, then stone:
+  git add right 3
+  git add down 1
+  git add down 2
+  git add left 2
+  git commit -m "gather materials"
+Build the bridge:
+  git add bridge.md
+  git commit -m "build bridge"
+Go to the gate:
+  git add down 2
+  git add right 6
+  git commit -m "to the gate"
+  git checkout level-8
+
+----------------------------------------------------------------
+LEVEL 8 — CARGO BAY          (git mv)
+----------------------------------------------------------------
+  git mv crystal pad-a
+  git mv gear pad-b
+(Level clears by itself — no gate.)
+  git checkout level-9
+
+----------------------------------------------------------------
+LEVEL 9 — FETCH FRENZY       (git fetch, git merge origin/main)
+----------------------------------------------------------------
+  git fetch
+A packet appears with a lane label. Keys: A/← = LEFT, S/↓ = CENTER,
+D/→ = RIGHT. Press the lane for 💾 (good). For 🐛 (bad) press NOTHING.
+You need 5. The order is always:
+  1 LEFT  2 CENTER  3 bad  4 bad  5 CENTER  6 RIGHT  7 LEFT
+  8 bad   9 RIGHT  10 CENTER
+Then apply it:
+  git merge origin/main
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-10
+
+----------------------------------------------------------------
+LEVEL 10 — OUTPOST SYNC      (git pull, git push)
+----------------------------------------------------------------
+  git pull
+  git add right 5
+  git add down 3
+  git commit -m "cross the bridge"
+  git push
+  git checkout level-11
+
+----------------------------------------------------------------
+LEVEL 11 — CHERRY ORCHARD    (git cherry-pick)
+----------------------------------------------------------------
+  git branch tree-a
+  git cherry-pick golden-apple
+  git branch tree-b
+  git cherry-pick silver-pear
+  git add right 4
+  git add down 4
+  git commit -m "to the gate"
+  git checkout level-12
+(Don't pick rotten-apple or wormy-pear — they're not needed.)
+
+----------------------------------------------------------------
+LEVEL 12 — BLAME TRAIL       (git blame)
+----------------------------------------------------------------
+  git blame
+Click:  Wizard Elu  (blue, tower)
+  (clue 1 rules out Farmer & Cook, clue 2 rules out Artist & Explorer)
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-13
+
+----------------------------------------------------------------
+LEVEL 13 — THE VAULT         (git stash, git stash pop)
+----------------------------------------------------------------
+The narrow door blocks you while you carry anything.
+  git stash
+  git add right 3
+  git add down 3
+  git commit -m "through the vault door"
+  git stash pop
+  git add right 3
+  git add down 1
+  git commit -m "to the gate"
+  git checkout level-14
+(If git stash says "No local changes", your inventory is already
+ empty — just carry on.)
+
+----------------------------------------------------------------
+LEVEL 14 — SQUASH MATCH      (git rebase --squash)
+----------------------------------------------------------------
+  git rebase --squash
+It's 2048: arrow keys / WASD slide all tiles; equal tiles merge.
+Make a 32 tile. Tip: keep your biggest tile in one corner and mostly
+use only 2–3 directions. (Stuck? Run git rebase --squash again.)
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-15
+
+----------------------------------------------------------------
+LEVEL 15 — BUG HUNT          (git rm)
+----------------------------------------------------------------
+  git rm
+Aim with the mouse and click a column to shoot the lowest bug in it.
+A/D (←/→) moves your shield; a bug landing in the shield's column
+costs no life. Shoot 8 of 10 bugs, 3 lives. Shoot the lowest bug first.
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-16
+
+----------------------------------------------------------------
+LEVEL 16 — ESCAPE RUN        (git checkout --force)
+----------------------------------------------------------------
+  git checkout --force
+A/D switch lanes, W/Space jump, S duck. An obstacle in a lane you are
+NOT in is dodged automatically — simply changing lanes works too.
+Survive 10 obstacles with 3 lives.
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-17
+
+----------------------------------------------------------------
+LEVEL 17 — CLONE RACE        (git clone)
+----------------------------------------------------------------
+  git clone
+Tap W several times right away to reach top speed (don't brake).
+A/D change lane to avoid blocks. Reach distance 10 in 12 seconds;
+each crash costs 1.5 s.
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-18
+
+----------------------------------------------------------------
+LEVEL 18 — TAG RUSH          (git tag)
+----------------------------------------------------------------
+  git tag
+Press SPACE (or click) when the cursor meets each glowing checkpoint.
+Hit 7 of 10. They come at a steady rhythm (every 0.8 s) — count along.
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-19
+
+----------------------------------------------------------------
+LEVEL 19 — THE GAUNTLET      (branch, checkout, cherry-pick, stash)
+----------------------------------------------------------------
+Relic 1 — walk in on a branch:
+  git branch vault-path
+  git checkout vault-path
+  git add up 1
+  git add right 1
+  git commit -m "vault relic"
+  git checkout main
+Relic 2 — cherry-pick without leaving main:
+  git branch seed-branch
+  git cherry-pick seed-relic
+Slip through the narrow gate, then get your items back BEFORE the gate
+(the gate checks for both relics):
+  git stash
+  git add right 3
+  git add down 3
+  git commit -m "through the narrow gate"
+  git stash pop
+  git add right 3
+  git add down 1
+  git commit -m "to the gate"
+  git checkout level-20
+
+----------------------------------------------------------------
+LEVEL 20 — REFLOG SNAKE      (git reflog)
+----------------------------------------------------------------
+  git reflog
+Snake: arrow keys / WASD. Eat 8 checkpoints. Don't hit the walls or
+your own tail. (Lost? Type git reflog again.)
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-21
+
+----------------------------------------------------------------
+LEVEL 21 — FORCE PUSH HILL CLIMB   (git push --force)
+----------------------------------------------------------------
+  git push --force
+Hold W/↑ for gas, S/↓ to brake. Reach distance 24.
+Ease off the gas on steep uphills (too much gas there flips you —
+3 flips = fail). Fuel burns faster while you hold gas.
+  git add right 4
+  git add down 2
+  git commit -m "to the gate"
+  git checkout level-22
+
+----------------------------------------------------------------
+LEVEL 22 — GRAND REBASE      (git rebase)
+----------------------------------------------------------------
+  git branch starpath
+  git checkout starpath
+  git add right 2
+  git add up 1
+  git commit -m "astral shard"
+  git rebase main
+(The rebase replays your 3 moves onto main and puts you back on main.)
+  git add right 3
+  git add down 5
+  git commit -m "final gate"
+
+★ ALL LEVELS COMPLETE ★ — your log downloads automatically and a copy
+is saved in the /save folder.
+================================================================

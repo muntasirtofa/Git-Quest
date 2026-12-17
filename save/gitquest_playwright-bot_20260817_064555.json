@@ -1,0 +1,478 @@
+{
+    "studentId": "playwright-bot",
+    "reason": "complete",
+    "finishedAt": "2026-08-17T04:45:55.214Z",
+    "levelsCompleted": 5,
+    "totalLevels": 22,
+    "score": 800,
+    "levelCompletionLog": [
+        {
+            "levelIndex": 0,
+            "id": "level-1",
+            "name": "01 \u00b7 BOOT CAMP",
+            "clearedAt": 1786941931223,
+            "elapsedSec": 1
+        },
+        {
+            "levelIndex": 1,
+            "id": "level-2",
+            "name": "02 \u00b7 FIRST STEPS",
+            "clearedAt": 1786941933375,
+            "elapsedSec": 3
+        },
+        {
+            "levelIndex": 2,
+            "id": "level-3",
+            "name": "03 \u00b7 THE QUARRY",
+            "clearedAt": 1786941936528,
+            "elapsedSec": 7
+        },
+        {
+            "levelIndex": 3,
+            "id": "level-4",
+            "name": "04 \u00b7 FORK IN THE ROAD",
+            "clearedAt": 1786941940515,
+            "elapsedSec": 11
+        },
+        {
+            "levelIndex": 4,
+            "id": "level-5",
+            "name": "05 \u00b7 CONFLICT ZONE",
+            "clearedAt": 1786941945905,
+            "elapsedSec": 16
+        }
+    ],
+    "commits": [
+        {
+            "id": "c1_de09",
+            "msg": "wake up",
+            "branch": "main",
+            "level": 0,
+            "ts": 1786941931221
+        },
+        {
+            "id": "c2_9047",
+            "msg": "a",
+            "branch": "main",
+            "level": 1,
+            "ts": 1786941932173
+        },
+        {
+            "id": "c3_daa1",
+            "msg": "b",
+            "branch": "main",
+            "level": 1,
+            "ts": 1786941932767
+        },
+        {
+            "id": "c4_c5c5",
+            "msg": "c",
+            "branch": "main",
+            "level": 1,
+            "ts": 1786941933372
+        },
+        {
+            "id": "c5_ccb9",
+            "msg": "line up",
+            "branch": "main",
+            "level": 2,
+            "ts": 1786941934448
+        },
+        {
+            "id": "c6_15e9",
+            "msg": "push a",
+            "branch": "main",
+            "level": 2,
+            "ts": 1786941935043
+        },
+        {
+            "id": "c7_0426",
+            "msg": "line up b",
+            "branch": "main",
+            "level": 2,
+            "ts": 1786941935945
+        },
+        {
+            "id": "c8_e23d",
+            "msg": "push b",
+            "branch": "main",
+            "level": 2,
+            "ts": 1786941936525
+        },
+        {
+            "id": "c9_f02a",
+            "msg": "moonstone",
+            "branch": "north",
+            "level": 3,
+            "ts": 1786941938072
+        },
+        {
+            "id": "c10_105e",
+            "msg": "sunstone",
+            "branch": "south",
+            "level": 3,
+            "ts": 1786941939625
+        },
+        {
+            "id": "c11_9c91",
+            "msg": "gate",
+            "branch": "main",
+            "level": 3,
+            "ts": 1786941940511
+        },
+        {
+            "id": "c12_f82b",
+            "msg": "merge: resolved conflict with north",
+            "branch": "main",
+            "level": 4,
+            "ts": 1786941944603
+        },
+        {
+            "id": "c13_03f3",
+            "msg": "cross",
+            "branch": "main",
+            "level": 4,
+            "ts": 1786941945900
+        },
+        {
+            "id": "c14_6555",
+            "msg": "gate",
+            "branch": "main",
+            "level": 5,
+            "ts": 1786941950079
+        },
+        {
+            "id": "c15_3ded",
+            "msg": "wood",
+            "branch": "main",
+            "level": 5,
+            "ts": 1786941951002
+        },
+        {
+            "id": "c16_8752",
+            "msg": "stone",
+            "branch": "main",
+            "level": 5,
+            "ts": 1786941951658
+        },
+        {
+            "id": "c17_9c2a",
+            "msg": "cross",
+            "branch": "main",
+            "level": 5,
+            "ts": 1786941952861
+        }
+    ],
+    "commandLog": [
+        {
+            "t": 1786941930890,
+            "cmd": "git config user.name \"playwright-bot\"",
+            "result": "config-ok"
+        },
+        {
+            "t": 1786941931248,
+            "cmd": "git commit -m \"wake up\"",
+            "result": "commit-wake"
+        },
+        {
+            "t": 1786941931588,
+            "cmd": "git checkout level-2",
+            "result": "checkout-nextlevel"
+        },
+        {
+            "t": 1786941931875,
+            "cmd": "git add right right",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941932175,
+            "cmd": "git commit -m \"a\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941932470,
+            "cmd": "git add down down",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941932769,
+            "cmd": "git commit -m \"b\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941933077,
+            "cmd": "git add right right right down down",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941933377,
+            "cmd": "git commit -m \"c\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941933692,
+            "cmd": "git checkout level-3",
+            "result": "checkout-nextlevel"
+        },
+        {
+            "t": 1786941934154,
+            "cmd": "git add down",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941934453,
+            "cmd": "git commit -m \"line up\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941934745,
+            "cmd": "git add right 6",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941935047,
+            "cmd": "git commit -m \"push a\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941935340,
+            "cmd": "git add left 6",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941935636,
+            "cmd": "git add down down",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941935950,
+            "cmd": "git commit -m \"line up b\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941936227,
+            "cmd": "git add right 6",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941936531,
+            "cmd": "git commit -m \"push b\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941936852,
+            "cmd": "git checkout level-4",
+            "result": "checkout-nextlevel"
+        },
+        {
+            "t": 1786941937162,
+            "cmd": "git branch north",
+            "result": "branch-ok"
+        },
+        {
+            "t": 1786941937464,
+            "cmd": "git checkout north",
+            "result": "checkout-branch"
+        },
+        {
+            "t": 1786941937758,
+            "cmd": "git add up right",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941938078,
+            "cmd": "git commit -m \"moonstone\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941938385,
+            "cmd": "git checkout main",
+            "result": "checkout-main"
+        },
+        {
+            "t": 1786941938706,
+            "cmd": "git branch south",
+            "result": "branch-ok"
+        },
+        {
+            "t": 1786941939014,
+            "cmd": "git checkout south",
+            "result": "checkout-branch"
+        },
+        {
+            "t": 1786941939324,
+            "cmd": "git add down right",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941939629,
+            "cmd": "git commit -m \"sunstone\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941939926,
+            "cmd": "git checkout main",
+            "result": "checkout-main"
+        },
+        {
+            "t": 1786941940220,
+            "cmd": "git add right 4 down 4",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941940518,
+            "cmd": "git commit -m \"gate\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941940825,
+            "cmd": "git checkout level-5",
+            "result": "checkout-nextlevel"
+        },
+        {
+            "t": 1786941941129,
+            "cmd": "git branch north",
+            "result": "branch-ok"
+        },
+        {
+            "t": 1786941941402,
+            "cmd": "git checkout north",
+            "result": "checkout-branch"
+        },
+        {
+            "t": 1786941941714,
+            "cmd": "git checkout main",
+            "result": "checkout-main"
+        },
+        {
+            "t": 1786941942012,
+            "cmd": "git branch south",
+            "result": "branch-ok"
+        },
+        {
+            "t": 1786941942304,
+            "cmd": "git checkout south",
+            "result": "checkout-branch"
+        },
+        {
+            "t": 1786941942601,
+            "cmd": "git checkout main",
+            "result": "checkout-main"
+        },
+        {
+            "t": 1786941942912,
+            "cmd": "git merge north",
+            "result": "merge-conflict"
+        },
+        {
+            "t": 1786941945280,
+            "cmd": "git status",
+            "result": "status"
+        },
+        {
+            "t": 1786941945609,
+            "cmd": "git add right 4 down 4",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941945908,
+            "cmd": "git commit -m \"cross\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941946256,
+            "cmd": "git checkout level-6",
+            "result": "checkout-nextlevel"
+        },
+        {
+            "t": 1786941946584,
+            "cmd": "git diff",
+            "result": "diff-started"
+        },
+        {
+            "t": 1786941949779,
+            "cmd": "git add right right right right down down",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941950085,
+            "cmd": "git commit -m \"gate\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941950395,
+            "cmd": "git checkout level-7",
+            "result": "checkout-locked"
+        },
+        {
+            "t": 1786941950707,
+            "cmd": "git add right right right down",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941951007,
+            "cmd": "git commit -m \"wood\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941951336,
+            "cmd": "git add left left down down",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941951664,
+            "cmd": "git commit -m \"stone\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941951969,
+            "cmd": "git add bridge.md",
+            "result": "add-bad"
+        },
+        {
+            "t": 1786941952280,
+            "cmd": "git commit -m \"build\"",
+            "result": "commit-empty"
+        },
+        {
+            "t": 1786941952561,
+            "cmd": "git add right 6 down down",
+            "result": "add-ok"
+        },
+        {
+            "t": 1786941952868,
+            "cmd": "git commit -m \"cross\"",
+            "result": "commit-ok"
+        },
+        {
+            "t": 1786941953176,
+            "cmd": "git checkout level-8",
+            "result": "checkout-fail"
+        },
+        {
+            "t": 1786941953489,
+            "cmd": "git mv crystal pad-a",
+            "result": "mv-none"
+        },
+        {
+            "t": 1786941953780,
+            "cmd": "git mv gear pad-b",
+            "result": "mv-none"
+        },
+        {
+            "t": 1786941954093,
+            "cmd": "git checkout level-9",
+            "result": "checkout-fail"
+        },
+        {
+            "t": 1786941954403,
+            "cmd": "git fetch",
+            "result": "fetch-noop"
+        },
+        {
+            "t": 1786941955021,
+            "cmd": "git status",
+            "result": "status"
+        }
+    ]
+}

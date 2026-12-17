@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIT QUEST // a version-control dungeon crawl</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="boot-screen" class="boot-screen">
+  <div class="boot-inner">
+    <div class="boot-logo">GIT&nbsp;QUEST</div>
+    <div class="boot-sub">a 22-level version-control adventure</div>
+    <div class="boot-line" id="boot-line">Type the command below to begin.</div>
+    <div class="boot-cmd">&gt; git init</div>
+    <input id="boot-input" class="boot-input" type="text" autocomplete="off" spellcheck="false" placeholder="type here and press enter">
+    <div class="boot-hint" id="boot-hint">This game runs for <b>60:00</b>. Every command you type is logged and will be downloaded automatically when you finish or time runs out.</div>
+    <div id="boot-resume-link" class="boot-resume-link hidden">Start over instead (clears saved progress &amp; timer)</div>
+  </div>
+</div>
+
+<div id="game-root" class="game-root hidden">
+
+  <!-- CARTRIDGE FRAME -->
+  <div class="cartridge">
+
+    <!-- HUD -->
+    <header class="hud">
+      <div class="hud-block hud-level">
+        <span class="hud-eyebrow">LEVEL</span>
+        <span id="hud-level-name">01 · BOOT CAMP</span>
+      </div>
+      <div class="hud-block hud-objective">
+        <span class="hud-eyebrow">OBJECTIVE</span>
+        <span id="hud-objective">—</span>
+      </div>
+      <div class="hud-block hud-timer">
+        <span class="hud-eyebrow">TIME LEFT</span>
+        <span id="hud-timer">60:00</span>
+      </div>
+      <div class="hud-block hud-score">
+        <span class="hud-eyebrow">SCORE</span>
+        <span id="hud-score">0</span>
+      </div>
+    </header>
+
+    <!-- MAIN PLAY AREA -->
+    <main class="play-area">
+
+      <!-- TERMINAL PANE -->
+      <section class="terminal-pane">
+        <div class="pane-label">TERMINAL</div>
+        <div id="terminal-output" class="terminal-output"></div>
+        <div id="terminal-inputline" class="terminal-inputline">
+          <span class="prompt">student@git-quest:~$</span>
+          <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" spellcheck="false" autofocus>
+        </div>
+      </section>
+
+      <!-- MAP PANE -->
+      <section class="map-pane">
+        <div class="pane-label">WORLD MAP</div>
+        <div class="canvas-wrap">
+          <canvas id="game-canvas" width="480" height="480"></canvas>
+          <div class="scanlines"></div>
+        </div>
+        <div id="inventory-bar" class="inventory-bar"></div>
+      </section>
+
+    </main>
+
+    <!-- REPO GRAPH STRIP -->
+    <footer class="repo-graph-wrap">
+      <div class="pane-label">REPO GRAPH</div>
+      <svg id="repo-graph" class="repo-graph" viewBox="0 0 1000 140" preserveAspectRatio="xMinYMid meet"></svg>
+    </footer>
+
+  </div>
+</div>
+
+<!-- MINIGAME OVERLAY (merge conflict match-3) -->
+<div id="minigame-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box">
+    <div class="minigame-title">⚠ MERGE CONFLICT ⚠</div>
+    <div class="minigame-sub">Match 3 identical shards to resolve each conflicting line before you run out of moves.</div>
+    <div class="minigame-stats">
+      <span>MOVES LEFT: <b id="mg-moves">15</b></span>
+      <span>RESOLVED: <b id="mg-resolved">0</b> / <b id="mg-target">5</b></span>
+    </div>
+    <div id="mg-grid" class="mg-grid"></div>
+    <div class="minigame-footer">Click a shard, then click a neighbor to swap.</div>
+  </div>
+</div>
+
+<!-- END SCREEN -->
+<div id="end-screen" class="end-screen hidden">
+  <div class="end-box">
+    <div id="end-title" class="end-title">RUN COMPLETE</div>
+    <div id="end-summary" class="end-summary"></div>
+    <div class="end-log-label">Your command log has been downloaded automatically as <span id="end-filename">gitquest_log.json</span></div>
+    <button id="end-restart" class="pixel-btn">PLAY AGAIN</button>
+  </div>
+</div>
+
+<!-- toast for git errors/success -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- SPOT THE DIFF OVERLAY (git diff) -->
+<div id="spotdiff-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box sd-box">
+    <div class="minigame-title">🔍 SPOT THE DIFF</div>
+    <div class="minigame-sub">Two versions of this room — find every tile that changed. Charges left: <b id="sd-clicks-left">12</b></div>
+    <div class="minigame-stats"><span>FOUND: <b id="sd-found-count">0</b> / <b id="sd-total-count">4</b></span></div>
+    <div class="sd-panels">
+      <div id="sd-left" class="sd-grid"></div>
+      <div id="sd-right" class="sd-grid"></div>
+    </div>
+    <div class="minigame-footer">Click a changed tile in either panel.</div>
+  </div>
+</div>
+
+<!-- BLAME TRAIL OVERLAY (git blame) -->
+<div id="blame-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box bt-box">
+    <div class="minigame-title">🕵 BLAME TRAIL</div>
+    <div class="minigame-sub">Read the clues, then accuse the right suspect. Guesses left: <b id="bt-guesses-left">3</b></div>
+    <div id="bt-clues" class="bt-clues"></div>
+    <div id="bt-suspects" class="bt-suspects"></div>
+    <div id="bt-feedback" class="bt-feedback"></div>
+  </div>
+</div>
+
+<!-- SQUASH MATCH OVERLAY (rebase --squash) -->
+<div id="squash-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box sq-box" id="sq-container">
+    <div class="minigame-title">🗜 SQUASH MATCH</div>
+    <div class="minigame-sub">Slide with arrow keys (or WASD). Merge equal tiles until you squash one down to <b id="sq-target">32</b>.</div>
+    <div class="minigame-stats"><span>BEST TILE: <b id="sq-best">0</b></span></div>
+    <div id="sq-grid" class="sq-grid"></div>
+    <div class="minigame-footer">↑ ↓ ← → to slide the whole board.</div>
+  </div>
+</div>
+
+<!-- FETCH FRENZY OVERLAY (git fetch vs git merge) -->
+<div id="fetch-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box fz-box" id="fz-container">
+    <div class="minigame-title">📡 FETCH FRENZY</div>
+    <div class="minigame-sub">Press ← / ↓ / → to catch good packets. Dodge the bugs. Wave <b id="fz-wave-count">1 / 10</b></div>
+    <div class="minigame-stats"><span>NET: <b id="fz-net">0</b> (need <b id="fz-threshold">5</b>)</span></div>
+    <div class="fz-lane" id="fz-current-lane"></div>
+    <div id="fz-current-icon" class="fz-icon"></div>
+    <div id="fz-feedback" class="fz-feedback"></div>
+  </div>
+</div>
+
+<!-- SHOOTING GALLERY OVERLAY (git rm) -->
+<div id="shooter-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box sh-box" id="shooter-container">
+    <div class="minigame-title">🎯 BUG HUNT</div>
+    <div class="minigame-sub">Move your mouse to aim, click to shoot. A / D (or ←/→) slides your shield to block a column.</div>
+    <div class="minigame-stats"><span>SCORE: <b id="sh-score">0</b> / <b id="sh-target">8</b></span> <span>LIVES: <b id="sh-lives">3</b></span></div>
+    <canvas id="sh-canvas" width="380" height="300"></canvas>
+  </div>
+</div>
+
+<!-- ESCAPE RUN OVERLAY (git checkout --force) -->
+<div id="runner-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box rn-box" id="runner-container">
+    <div class="minigame-title">🏃 ESCAPE RUN</div>
+    <div class="minigame-sub">A/D switch lanes, W/Space jumps, S ducks. Get through without getting hit!</div>
+    <div class="minigame-stats"><span>SCORE: <b id="rn-score">0</b></span> <span>LIVES: <b id="rn-lives">3</b></span></div>
+    <canvas id="rn-canvas" width="330" height="340"></canvas>
+  </div>
+</div>
+
+<!-- CLONE RACE OVERLAY (git clone) -->
+<div id="race-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box cr-box" id="race-container">
+    <div class="minigame-title">🏎️ CLONE RACE</div>
+    <div class="minigame-sub">W accelerates, S brakes, A/D steer. Reach the target before time runs out — crashes cost you seconds!</div>
+    <div class="minigame-stats">
+      <span>DIST: <b id="cr-distance">0.0</b> / <b id="cr-target">10.0</b></span>
+      <span>TIME: <b id="cr-time">12.0</b>s</span>
+      <span>SPEED: <b id="cr-speed">1.0x</b></span>
+      <span>CRASHES: <b id="cr-crashes">0</b></span>
+    </div>
+    <canvas id="cr-canvas" width="360" height="300"></canvas>
+  </div>
+</div>
+
+<!-- TAG RUSH OVERLAY (git tag) -->
+<div id="tagrush-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box tr-box" id="tagrush-container">
+    <div class="minigame-title">🏷️ TAG RUSH</div>
+    <div class="minigame-sub">Press SPACE (or click) exactly when the cursor meets a checkpoint.</div>
+    <div class="minigame-stats"><span>HITS: <b id="tr-hits">0</b> / <b id="tr-total">10</b> (need <b id="tr-threshold">7</b>)</span></div>
+    <canvas id="tr-canvas" width="380" height="120"></canvas>
+  </div>
+</div>
+
+<!-- SNAKE OVERLAY (git reflog) -->
+<div id="snake-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box sn-box" id="snake-container">
+    <div class="minigame-title">🐍 REFLOG SNAKE</div>
+    <div class="minigame-sub">Arrow keys or WASD to steer. Eat the food, don't hit a wall or yourself.</div>
+    <div class="minigame-stats"><span>SCORE: <b id="sn-score">0</b> / <b id="sn-target">8</b></span></div>
+    <canvas id="sn-canvas" width="300" height="300"></canvas>
+  </div>
+</div>
+
+<!-- HILL CLIMB OVERLAY (git push --force) -->
+<div id="hillclimb-overlay" class="minigame-overlay hidden">
+  <div class="minigame-box hc-box" id="hillclimb-container">
+    <div class="minigame-title">🚙 FORCE PUSH HILL CLIMB</div>
+    <div class="minigame-sub">Hold W (or ↑) for gas, S (or ↓) to brake. Gunning it on steep terrain risks a flip!</div>
+    <div class="minigame-stats">
+      <span>DIST: <b id="hc-distance">0.0</b> / <b id="hc-target">30.0</b></span>
+      <span>FUEL: <b id="hc-fuel">100</b></span>
+      <span>STABILITY: <b id="hc-stability">100</b></span>
+    </div>
+    <canvas id="hc-canvas" width="380" height="220"></canvas>
+  </div>
+</div>
+
+<script src="levels.js"></script>
+<script src="minigame.js"></script>
+<script src="spotdiff.js"></script>
+<script src="blame.js"></script>
+<script src="squash.js"></script>
+<script src="fetchfrenzy.js"></script>
+<script src="shooter.js"></script>
+<script src="runner.js"></script>
+<script src="racer.js"></script>
+<script src="tagrush.js"></script>
+<script src="snake.js"></script>
+<script src="hillclimb.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
